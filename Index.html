@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id"><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17263a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Pengeluaran HR & GS</title>
+<style>
+:root{--ink:#17263a;--mut:#5b6b7c;--line:#d9e0e7;--bg:#f2f5f8;--acc:#0b6e6e;--hr:#2e75b6;--rt:#4f9a3a;--nr:#c98512}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--ink);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+h1{font-size:17px;margin:0;font-weight:650}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#b9c6d4;padding:8px 14px;font:inherit;cursor:pointer;border-radius:6px}
+nav button[aria-selected=true]{background:#fff;color:var(--ink);font-weight:600}
+main{max-width:1100px;margin:18px auto;padding:0 14px}
+section{display:none}section.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid #b9c4d0;border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nom{font-size:24px;font-weight:650;padding-left:44px}
+.rp{position:relative}.rp:before{content:"Rp";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--mut)}
+.hint{font-size:13px;color:var(--mut);margin-top:4px;min-height:19px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;margin-top:16px}
+.btn:disabled{opacity:.55}.btn.alt{background:#fff;color:var(--ink);border:1px solid #b9c4d0;margin-left:8px}
+h2{font-size:15px;margin:0 0 10px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mut);border-bottom:2px solid var(--line);padding:7px 8px;white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid #edf1f5;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.b{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;color:#fff;white-space:nowrap}
+.HR{background:var(--hr)}.Rutin{background:var(--rt)}.Non{background:var(--nr)}
+.bar{height:6px;background:#e6edf2;border-radius:3px;min-width:80px}.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.sum{display:flex;gap:24px;margin:12px 0;flex-wrap:wrap}.sum b{font-size:20px}
+tr.k{cursor:pointer}tr.k:hover{background:#f4f8fa}
+.empty{color:var(--mut);padding:18px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;display:none;max-width:90%}
+#toast.err{background:#b3261e}
+.r4{grid-template-columns:repeat(4,1fr)}.r3{grid-template-columns:1fr 1fr auto;align-items:end}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}.kpi small{color:var(--mut)}.kpi b{display:block;font-size:20px;margin-top:2px}
+.mc{display:flex;align-items:flex-end;gap:5px;height:190px;padding-top:18px}
+.mc div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.mc .st{width:100%;display:flex;flex-direction:column-reverse;border-radius:3px 3px 0 0;overflow:hidden}.mc .st i{display:block;width:100%}
+.mc em{font-style:normal;font-size:10px;color:var(--mut);margin-top:3px}.mc u{text-decoration:none;font-size:10px;color:var(--ink);white-space:nowrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0}.chips span{font-size:13px}
+header{padding-top:max(12px,env(safe-area-inset-top))}main{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+nav{overflow-x:auto;max-width:100%}nav button{white-space:nowrap}
+@media(max-width:900px){.kpi{grid-template-columns:1fr 1fr}.r4{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+ body{font-size:16px}input,select,textarea{font-size:16px;padding:11px 10px}.btn{width:100%;margin-left:0!important}.btn.alt{margin-top:8px}
+ .row,.r3{grid-template-columns:1fr}.card{padding:14px}main{margin:12px auto}.mc{gap:3px}.mc u{display:none}
+ table.rs thead{display:none}table.rs tr{display:block;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;padding:4px 6px}
+ table.rs td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 4px;text-align:right}
+ table.rs td:before{content:attr(data-label);color:var(--mut);text-align:left;flex:none}table.rs td:empty{display:none}
+ table.rs td.n{white-space:normal}}
+</style></head><body>
+<header><h1>Pengeluaran HR &amp; GS</h1>
+<nav role="tablist"><button data-t="dash" aria-selected="true">Dashboard</button><button data-t="in">Input pengeluaran</button><button data-t="find">Cari data</button><button data-t="recap">Rekap per jenis biaya</button></nav></header>
+<main>
+<section id="dash" class="on"><div class="card"><div class="row r3" style="margin-bottom:6px"><div><h2 style="margin:0">Ringkasan pengeluaran</h2></div><div><label for="dy" style="margin:0 0 4px">Tahun</label><select id="dy"></select></div><button class="btn" id="dg" style="margin:0">Perbarui</button></div></div>
+<div id="dres" style="margin-top:14px"></div></section>
+<section id="in"><div class="grid">
+ <div class="card"><h2>Catat pengeluaran</h2>
+  <div class="row"><div><label for="tgl">Tanggal</label><input type="date" id="tgl"></div>
+   <div><label for="kat">Kategori</label><select id="kat"></select></div></div>
+  <label for="jenis">Jenis biaya (ketik atau pilih)</label>
+  <input id="jenis" list="jl" autocomplete="off" placeholder="mis. Gaji Honorer MIE"><datalist id="jl"></datalist>
+  <div class="hint" id="hint"></div>
+  <label for="nom">Nominal</label><div class="rp"><input id="nom" class="nom" inputmode="numeric" placeholder="0"></div>
+  <label for="ket">Keterangan: untuk siapa / kegiatan / tujuan (opsional)</label>
+  <textarea id="ket" rows="3" placeholder="mis. Gaji Agustus untuk Budi, Sari, dan Andi"></textarea>
+  <label for="ref">No. bukti (opsional)</label><input id="ref">
+  <button class="btn" id="save">Simpan pengeluaran</button><button class="btn alt" id="clr">Kosongkan</button>
+ </div>
+ <div class="card"><h2>Entri terakhir</h2><div class="tw" id="recent"><div class="empty">Memuat...</div></div></div>
+</div></section>
+
+<section id="find"><div class="card"><h2>Cari data</h2>
+ <div class="row"><div><label for="q">Kata kunci (jenis, keterangan, bukti)</label><input id="q" placeholder="mis. Budi, papan bunga, TRX-00012"></div>
+  <div><label for="fj">Jenis biaya</label><select id="fj"></select></div></div>
+ <div class="row r4"><div><label for="fb">Blok</label><select id="fb"><option value="">Semua</option><option>HR</option><option>Rutin GS</option><option>Non Rutin GS</option></select></div>
+  <div><label for="fk">Kategori</label><select id="fk"></select></div>
+  <div><label for="ff">Dari tanggal</label><input type="date" id="ff"></div><div><label for="ft">Sampai tanggal</label><input type="date" id="ft"></div></div>
+ <button class="btn" id="go">Cari</button><button class="btn alt" id="rst">Reset</button>
+ <div class="sum" id="fsum"></div><div class="tw" id="fres"></div></div></section>
+
+<section id="recap"><div class="card"><h2>Rekap per jenis biaya</h2>
+ <div class="row r4" style="align-items:end"><div><label for="ry">Tahun</label><select id="ry"></select></div>
+  <div><label for="rb">Blok</label><select id="rb"><option value="">Semua</option><option>HR</option><option>Rutin GS</option><option>Non Rutin GS</option></select></div>
+  <div><label for="rk">Kategori</label><select id="rk"></select></div>
+  <button class="btn" id="rg" style="margin:0">Tampilkan</button></div>
+ <div class="sum" id="rsum"></div><div class="tw" id="rres"></div></div></section>
+</main><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),rp=n=>Number(n||0).toLocaleString('id-ID'),
+esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+bc=b=>b==='HR'?'HR':b==='Rutin GS'?'Rutin':'Non',
+badge=b=>`<span class="b ${bc(b)}">${esc(b)}</span>`,
+run=(fn,ok,...a)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>toast(e.message||'Terjadi kesalahan',1))[fn](...a);
+let J={};
+const BL=[['HR','var(--hr)'],['Rutin GS','var(--rt)'],['Non Rutin GS','var(--nr)']],MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],jt=n=>n>=1e9?(n/1e9).toFixed(2).replace('.',',')+' M':n>=1e6?(n/1e6).toFixed(n>=1e8?0:1).replace('.',',')+'jt':rp(n);
+function toast(m,e){const t=$('#toast');t.textContent=m;t.className=e?'err':'';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3500)}
+function today(){const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+function show(t){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));if(t==='recap'&&!$('#rres').innerHTML)recap();if(t==='dash'&&!$('#dres').innerHTML)dash()}
+run('getInit',d=>{d.jenis.forEach(j=>J[j.nama]=j);
+ const ks=[...new Set(d.jenis.map(j=>j.kat))].map(k=>`<option>${esc(k)}</option>`).join('');
+ $('#kat').innerHTML='<option value="">Semua kategori</option>'+ks;$('#fk').innerHTML='<option value="">Semua</option>'+ks;$('#rk').innerHTML='<option value="">Semua</option>'+ks;fillJ();fillF();
+ const y=new Date().getFullYear();$('#ry').innerHTML='<option value="0">Semua tahun</option>'+[y,y-1,y-2].map(v=>`<option${v===y?' selected':''}>${v}</option>`).join('');
+ $('#dy').innerHTML=[y,y-1,y-2].map(v=>`<option>${v}</option>`).join('');recent(d.recent);dash()});
+$('#tgl').value=today();
+function fillJ(){const k=$('#kat').value;$('#jl').innerHTML=Object.values(J).filter(j=>!k||j.kat===k).map(j=>`<option value="${esc(j.nama)}">${esc(j.kat)}</option>`).join('')}
+function fillF(){const k=$('#fk').value;$('#fj').innerHTML='<option value="">Semua</option>'+Object.values(J).filter(j=>!k||j.kat===k).map(j=>`<option>${esc(j.nama)}</option>`).join('')}
+$('#kat').onchange=()=>{fillJ();const j=J[$('#jenis').value];if(j&&$('#kat').value&&j.kat!==$('#kat').value){$('#jenis').value='';$('#hint').innerHTML=''}};$('#fk').onchange=fillF;
+$('#jenis').oninput=()=>{const j=J[$('#jenis').value];if(j&&$('#kat').value!==j.kat){$('#kat').value=j.kat;fillJ()}$('#hint').innerHTML=j?badge(j.blok)+' <b>'+esc(j.kat)+'</b> · '+esc(j.hint):''};
+$('#nom').oninput=e=>{const v=e.target.value.replace(/\D/g,'');e.target.value=v?rp(v):''};
+function recent(r){$('#recent').innerHTML=r.length?tbl(r,1):'<div class="empty">Belum ada entri.</div>'}
+function tbl(r,s){return `<table class="rs"><thead><tr><th>Tanggal</th><th>Jenis biaya</th><th class="n">Nominal</th><th>Keterangan</th></tr></thead><tbody>`+
+ r.map(o=>`<tr><td data-label="Tanggal" style="white-space:nowrap">${o.tgl}</td><td data-label="Jenis biaya">${esc(o.jenis)}<br>${badge(o.blok)} <small style="color:var(--mut)">${esc(o.kat)}</small></td><td class="n" data-label="Nominal">${rp(o.nom)}</td><td data-label="Keterangan">${esc(o.ket)}<br><small style="color:var(--mut)">${esc(o.id)}${o.ref?' · '+esc(o.ref):''}</small></td></tr>`).join('')+'</tbody></table>'}
+function clr(){['jenis','nom','ket','ref'].forEach(i=>$('#'+i).value='');$('#hint').innerHTML=''}
+$('#clr').onclick=clr;
+$('#save').onclick=()=>{const p={tgl:$('#tgl').value,jenis:$('#jenis').value.trim(),nom:$('#nom').value.replace(/\D/g,''),ket:$('#ket').value.trim(),ref:$('#ref').value.trim()};
+ if(!p.tgl)return toast('Isi tanggal.',1);if(!J[p.jenis])return toast('Pilih Jenis Biaya dari daftar.',1);if(!(+p.nom>0))return toast('Isi nominal lebih dari 0.',1);
+ const b=$('#save');b.disabled=true;b.textContent='Menyimpan...';
+ google.script.run.withSuccessHandler(r=>{b.disabled=false;b.textContent='Simpan pengeluaran';toast('Tersimpan: '+r.id+' ('+p.jenis+')');recent(r.recent);clr();$('#rres').innerHTML='';$('#dres').innerHTML=''})
+  .withFailureHandler(e=>{b.disabled=false;b.textContent='Simpan pengeluaran';toast(e.message,1)}).addExpense(p)};
+function find(){$('#fres').innerHTML='<div class="empty">Mencari...</div>';
+ run('searchExpenses',r=>{$('#fsum').innerHTML=`<div>Ditemukan<br><b>${rp(r.count)}</b> transaksi</div><div>Total nominal<br><b>Rp ${rp(r.total)}</b></div>`;
+  $('#fres').innerHTML=r.rows.length?tbl(r.rows)+(r.count>300?'<div class="empty">Menampilkan 300 terbaru. Persempit pencarian untuk melihat sisanya.</div>':''):'<div class="empty">Tidak ada data yang cocok. Coba kata kunci lain atau kosongkan filter.</div>'},
+  {q:$('#q').value,jenis:$('#fj').value,blok:$('#fb').value,kat:$('#fk').value,from:$('#ff').value,to:$('#ft').value})}
+$('#go').onclick=find;$('#q').onkeydown=e=>{if(e.key==='Enter')find()};
+$('#rst').onclick=()=>{['q','fk','fb','ff','ft'].forEach(i=>$('#'+i).value='');fillF();$('#fj').value='';$('#fsum').innerHTML='';$('#fres').innerHTML=''};
+function recap(){$('#rres').innerHTML='<div class="empty">Memuat...</div>';
+ run('recap',r=>{const mx=r.list.length?r.list[0].total:1;$('#rsum').innerHTML=`<div>Total<br><b>Rp ${rp(r.total)}</b></div><div>Jenis biaya<br><b>${r.list.length}</b></div>`;
+  $('#rres').innerHTML=r.list.length?`<table class="rs"><thead><tr><th>Jenis biaya</th><th>Blok</th><th class="n">Transaksi</th><th class="n">Total (Rp)</th><th class="n">%</th><th></th></tr></thead><tbody>`+
+  r.list.map(x=>`<tr class="k" data-n="${esc(x.nama)}" title="Klik untuk melihat rincian"><td data-label="Jenis biaya">${esc(x.nama)}<br><small style="color:var(--mut)">${esc(x.kat)}</small></td><td data-label="Blok">${badge(x.blok)}</td><td class="n" data-label="Transaksi">${x.count}</td><td class="n" data-label="Total (Rp)">${rp(x.total)}</td><td class="n" data-label="%">${r.total?(x.total/r.total*100).toFixed(1):0}</td><td><div class="bar"><i style="width:${Math.max(2,x.total/mx*100)}%"></i></div></td></tr>`).join('')+'</tbody></table>':'<div class="empty">Belum ada data untuk pilihan ini.</div>';
+  document.querySelectorAll('#rres tr.k').forEach(tr=>tr.onclick=()=>{const y=+$('#ry').value;$('#rst').click();$('#fk').value=J[tr.dataset.n].kat;fillF();$('#fj').value=tr.dataset.n;if(y){$('#ff').value=y+'-01-01';$('#ft').value=y+'-12-31'}show('find');find()})},
+  +$('#ry').value,$('#rb').value,$('#rk').value)}
+$('#rg').onclick=recap;
+function dash(){$('#dres').innerHTML='<div class="empty">Memuat...</div>';
+ run('dashboard',r=>{const tot=m=>BL.reduce((t,b)=>t+m[b[0]],0),mt=r.months.map(tot),act=mt.filter(v=>v>0).length,mx=Math.max(...mt,1),hi=mt.indexOf(Math.max(...mt)),bt=BL.map(b=>r.months.reduce((t,m)=>t+m[b[0]],0));
+  $('#dres').innerHTML=`<div class="kpi"><div><small>Total pengeluaran ${$('#dy').value}</small><b>Rp ${rp(r.total)}</b></div><div><small>Rata-rata per bulan</small><b>Rp ${rp(act?Math.round(r.total/act):0)}</b></div><div><small>Bulan tertinggi</small><b>${r.total?MN[hi]+' · '+jt(mt[hi]):'-'}</b></div><div><small>Jumlah transaksi</small><b>${rp(r.count)}</b></div></div>
+  <div class="card" style="margin-bottom:16px"><h2>Pengeluaran per bulan</h2><div class="mc">${mt.map((v,i)=>`<div title="${MN[i]}: Rp ${rp(v)}"><u>${v?jt(v):''}</u><div class="st" style="height:${v/mx*100}%;flex:none">${BL.map((b,k)=>`<i style="background:${b[1]};height:${v?r.months[i][b[0]]/v*100:0}%"></i>`).join('')}</div><em>${MN[i]}</em></div>`).join('')}</div>
+  <div class="chips">${BL.map((b,k)=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${b[1]};margin-right:5px"></i>${b[0]}: <b>Rp ${rp(bt[k])}</b> (${r.total?(bt[k]/r.total*100).toFixed(1):0}%)</span>`).join('')}</div></div>
+  <div class="card" style="margin-bottom:16px"><h2>Per kategori <small style="font-weight:400;color:var(--mut)">(klik untuk melihat transaksinya)</small></h2><table class="rs"><tbody>${r.kats.map(x=>`<tr class="k" data-k="${esc(x.nama)}"><td data-label="Kategori">${esc(x.nama)}</td><td class="n" data-label="Total (Rp)">${rp(x.total)}</td><td class="n" data-label="%">${r.total?(x.total/r.total*100).toFixed(1):0}</td><td style="min-width:90px"><div class="bar"><i style="width:${Math.max(2,x.total/r.kats[0].total*100)}%"></i></div></td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h2>10 jenis biaya terbesar</h2>${r.top.length?`<table class="rs"><tbody>`+r.top.map(x=>`<tr><td data-label="Jenis biaya">${esc(x.nama)}</td><td data-label="Blok">${badge(x.blok)}</td><td class="n" data-label="Total (Rp)">${rp(x.total)}</td><td style="min-width:90px"><div class="bar"><i style="width:${x.total/r.top[0].total*100}%"></i></div></td></tr>`).join('')+'</tbody></table>':'<div class="empty">Belum ada transaksi di tahun ini.</div>'}</div>`},+$('#dy').value)}
+$('#dres').onclick=e=>{const tr=e.target.closest('tr.k');if(!tr)return;const y=+$('#dy').value;$('#rst').click();$('#fk').value=tr.dataset.k;fillF();$('#ff').value=y+'-01-01';$('#ft').value=y+'-12-31';show('find');find()};
+$('#dg').onclick=dash;$('#dy').onchange=dash;
+</script></body></html>
